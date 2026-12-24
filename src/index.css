@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --brand-color: #E30613; }
+[class~="bg-[#E30613]"] { background-color: var(--brand-color) !important; }
+[class~="text-[#E30613]"] { color: var(--brand-color) !important; }
+[class~="border-[#E30613]"] { border-color: var(--brand-color) !important; }
+
+* { -webkit-tap-highlight-color: transparent; }
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #E5E7EB; border-radius: 10px; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.animate-fadeIn { animation: fadeIn 0.4s ease-out forwards; }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.animate-slideUp { animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+@keyframes scintillate {
+  0%, 100% { opacity: 1; transform: scale(1); background-color: rgba(255, 255, 255, 0.1); }
+  50% { opacity: 0.8; transform: scale(1.05); background-color: rgba(255, 255, 255, 0.25); box-shadow: 0 0 15px rgba(255, 255, 255, 0.4); }
+}
+.animate-scintillate { animation: scintillate 2s infinite ease-in-out; }
+
+@media print {
+  body * { visibility: hidden; }
+  #printable-area, #printable-area * { visibility: visible; }
+  #printable-area { position: absolute; left: 0; top: 0; width: 100%; display: block !important; }
+  nav, header, button:not(.print-only) { display: none !important; }
+}

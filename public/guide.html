@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#E30613">
+<title>Guide de travail · CGT Béthune</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#20242a;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 48px}h1{font-size:clamp(25px,5vw,36px);line-height:1.15;margin:8px 0}
+h2{font-size:20px;margin:0 0 8px}p{margin:8px 0}section{background:white;border:1px solid #e0e3e7;border-radius:18px;padding:18px;margin:14px 0}
+.step{display:inline-grid;place-items:center;background:#b80019;color:white;border-radius:50%;width:30px;height:30px;margin-right:8px}
+a{color:#a90018;font-weight:650}nav{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.note{background:#fff5d8;border-color:#e4c47a}
+li{margin:5px 0}small{color:#555}header{color:#7d0013;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<header>CGT Béthune / Beuvry</header>
+<h1>Installer, modifier et publier</h1>
+<p>Suivez ces étapes depuis votre téléphone ou votre ordinateur.</p>
+<nav><a href="./index.html#/">Application</a><a href="./installer.html">Installation</a><a href="./admin.html#local">Administration locale</a></nav>
+<section>
+<h2><span class="step">1</span>Installer sur un appareil</h2>
+<p>Ouvrez l’adresse publiée de l’application dans le navigateur de l’appareil.</p>
+<ul>
+<li><b>iPhone et iPad</b> · Dans Safari, touchez Partager, puis « Sur l’écran d’accueil » et Ajouter.</li>
+<li><b>Android</b> · Dans Chrome, ouvrez le menu et choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».</li>
+<li><b>Windows</b> · Dans Edge ou Chrome, cherchez l’option d’installation de l’application dans la barre d’adresse ou le menu.</li>
+<li><b>Mac</b> · Dans Safari sur macOS 14 ou ultérieur, choisissez Fichier puis Ajouter au Dock.</li>
+<li><b>Linux et autres appareils</b> · Utilisez le navigateur. Si son menu propose l’installation, sélectionnez cette option. Sinon, ajoutez la page aux favoris.</li>
+</ul>
+<p><small>L’installation dépend du navigateur. Les boutiques d’applications et leurs formats natifs nécessitent des publications séparées.</small></p>
+</section>
+<section>
+<h2><span class="step">2</span>Préparer les changements</h2>
+<p>Depuis l’accueil, ouvrez Administration puis « Ouvrir un brouillon sur cet appareil ».</p>
+<ul>
+<li><b>Actualités et Documents</b> · Ajoutez des fiches, leurs textes et leurs pièces jointes.</li>
+<li><b>Médiathèque</b> · Importez plusieurs fichiers et réutilisez-les dans vos fiches. Tous les formats sont acceptés jusqu’à 90 Mo par fichier. Pour un fichier plus gros, ajoutez un lien.</li>
+<li><b>Textes et Images</b> · Recherchez un mot ou une page, modifiez les textes et remplacez les images fixes. Le bouton de retour restaure le contenu d’origine.</li>
+<li><b>Présentation</b> · Changez la couleur principale et l’ordre des tuiles de l’accueil.</li>
+<li><b>Application</b> et <b>Tous les réglages</b> · Modifiez les horaires, le logo, les options et les valeurs disponibles.</li>
+</ul>
+<p>Choisissez Aperçu pour voir les changements. Enregistrer conserve le brouillon sur cet appareil.</p>
+</section>
+<section>
+<h2><span class="step">3</span>Publier pour tout le monde</h2>
+<ol>
+<li>Fermez l’administration locale et connectez-vous au dépôt GitHub de l’application depuis l’administration.</li>
+<li>Choisissez « Charger le brouillon local » si vous avez préparé des changements sur cet appareil.</li>
+<li>Vérifiez l’aperçu puis choisissez « Publier ».</li>
+<li>GitHub Actions construit et publie le site. Dans le dépôt, Settings → Pages doit utiliser GitHub Actions.</li>
+<li>Consultez Actions pour voir le résultat. La version web téléchargeable est disponible dans les fichiers de l’exécution.</li>
+</ol>
+</section>
+<section class="note">
+<h2>À savoir</h2>
+<p>Le brouillon reste sur le navigateur et l’appareil utilisés. Une fois publié, le contenu est visible par les visiteurs du site. Les fichiers d’un dépôt public sont accessibles publiquement.</p>
+<p>Un navigateur peut afficher certaines images et télécharger les autres formats. Les règles de calcul et les fonctions de l’application restent définies dans le code.</p>
+</section>
+</main>
+</body>
+</html>

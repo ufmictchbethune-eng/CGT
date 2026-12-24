@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#d6001c">
+<title>Administration</title>
+<style>
+:root{--accent:#d6001c;--accent-2:#fdeaec;--bg:#f5f6f7;--card:#fff;--text:#1b1f23;--muted:#6a737d;--line:#e3e6e8;--ok:#15803d}
+@media (prefers-color-scheme:dark){:root{--accent:#ff6b7a;--accent-2:#3a1a1f;--bg:#0f1214;--card:#1a1e21;--text:#eceff1;--muted:#98a2ab;--line:#2a3035;--ok:#4ade80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.w{max-width:640px;margin:0 auto;padding:0 16px 110px}
+header{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 14px) 0 10px}
+header h1{font-size:20px;margin:0;flex:1}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:22px 0 8px}
+.card,.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+label:first-child{margin-top:0}
+input,textarea,select{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+textarea{resize:vertical}
+button{font:inherit;cursor:pointer}
+.btn{display:block;width:100%;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:600}
+.btn.alt{background:var(--accent-2);color:var(--accent)}
+.btn.sm{display:inline-block;width:auto;padding:9px 14px;font-size:14px}
+.meta{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:0;background:var(--bg);z-index:3}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ih{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.ih b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ih span{display:flex;gap:6px;flex:none}
+.ih button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;width:36px;height:34px}
+.ih button.del{color:var(--accent)}
+.r2{display:flex;gap:8px}.r2 input{flex:1}.r2 button{flex:none}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.bar .in{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .st{flex:1;font-size:13px;color:var(--muted)}.bar .st.d{color:var(--accent);font-weight:600}
+.bar .btn{width:auto;padding:12px 22px}
+.err{color:var(--accent);font-weight:600;margin-top:10px;white-space:pre-wrap}
+.ok{color:var(--ok)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600;color:var(--accent)}
+ol{padding-left:20px;margin:8px 0}
+[hidden]{display:none!important}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="w">
+<header><h1>⚙️ Administration</h1><button class="btn alt sm" id="logout" hidden>Déconnexion</button></header>
+
+<section id="login">
+  <div class="card">
+    <p><a href="./guide.html">Consulter le guide de travail</a></p>
+    <p style="margin-top:0">Cette page modifie le contenu de l'application (actualités, documents, agenda, coordonnées…). Elle enregistre directement dans votre dépôt GitHub.</p>
+    <label>Dépôt GitHub</label>
+    <input id="repo" placeholder="votre-compte/nom-du-depot" autocapitalize="off" autocorrect="off">
+    <label>Jeton d'accès GitHub</label>
+    <input id="token" type="password" placeholder="github_pat_…" autocomplete="off">
+    <details><summary>Options (branche, sous-dossier)</summary>
+      <label>Branche</label><input id="branch" placeholder="main (laisser vide = branche par défaut)" autocapitalize="off">
+      <label>Dossier des données dans le dépôt</label><input id="dir" value="public/" placeholder="public/ (par défaut)" autocapitalize="off">
+    </details>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:14px"><input type="checkbox" id="remember" style="width:auto"> Mémoriser sur cet appareil (à éviter sur un appareil partagé)</label>
+    <button class="btn" id="connect" style="margin-top:14px">Se connecter</button>
+    <button class="btn alt" id="local" style="margin-top:8px">Ouvrir un brouillon sur cet appareil</button>
+    <div class="err" id="loginErr"></div>
+  </div>
+  <details class="card">
+    <summary>Comment créer le jeton ?</summary>
+    <ol>
+      <li>Sur github.com : votre photo, puis <b>Settings</b></li>
+      <li>Tout en bas à gauche : <b>Developer settings</b>, puis <b>Personal access tokens</b>, puis <b>Fine-grained tokens</b></li>
+      <li><b>Generate new token</b>. Donnez un nom, choisissez une durée.</li>
+      <li><b>Repository access</b> : « Only select repositories », choisissez le dépôt de l'application.</li>
+      <li><b>Permissions</b>, puis <b>Repository permissions</b>, puis <b>Contents</b> : « Read and write ».</li>
+      <li><b>Generate token</b>, copiez-le (il ne s'affiche qu'une fois) et collez-le ci-dessus.</li>
+    </ol>
+    <div class="meta">Ne partagez jamais ce jeton : il permet de modifier votre dépôt. Il n'est envoyé qu'à GitHub.</div>
+  </details>
+</section>
+
+<section id="editor" hidden>
+  <div class="card"><p class="meta" id="modeInfo"></p><button class="btn alt sm" id="restoreDraft" hidden>Charger le brouillon local</button></div>
+  <div class="tabs" id="tabs">
+    <button data-tab="infos">Contact</button>
+    <button data-tab="home">Accueil</button>
+    <button data-tab="news">Actualités</button>
+    <button data-tab="docs">Documents</button>
+    <button data-tab="media">Médiathèque</button>
+    <button data-tab="images">Images</button>
+    <button data-tab="texts">Textes</button>
+    <button data-tab="layout">Présentation</button>
+    <button data-tab="tree">Tous les réglages</button>
+    <button data-tab="events">Agenda</button>
+    <button data-tab="app">Application</button>
+  </div>
+  <div id="panel"></div>
+</section>
+</div>
+
+<div class="bar" id="bar" hidden><div class="in">
+  <div class="st" id="st">Aucune modification</div>
+  <button class="btn alt sm" id="previewDraft">Aperçu</button>
+  <button class="btn" id="save">Publier</button>
+</div></div>
+<input type="file" id="file" hidden>
+<div id="toast"></div>
+
+<script src="./draft-store.js"></script>
+<script src="./editor-tools.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2600)};
+const S={repo:"",branch:"",dir:"",token:"",sha:null,appSha:null,data:null,app:null,dirty:false,tab:"infos",del:[],up:null,uploadFolder:"docs"};
+const P=p=>S.dir+p;
+const today=()=>new Date().toISOString().slice(0,10);
+
+/* ---------- encodage ---------- */
+const b64=s=>{let r="";new TextEncoder().encode(s).forEach(x=>r+=String.fromCharCode(x));return btoa(r)};
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+const fileB64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=ko;r.readAsDataURL(f)});
+
+/* ---------- API GitHub ---------- */
+const hdr=()=>({Authorization:"Bearer "+S.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"});
+async function gh(method,path,body){
+  const url="https://api.github.com/repos/"+S.repo+"/contents/"+path.split("/").map(encodeURIComponent).join("/")+(method==="GET"?"?ref="+encodeURIComponent(S.branch)+"&t="+Date.now():"");
+  const r=await fetch(url,{method,headers:body?{...hdr(),"Content-Type":"application/json"}:hdr(),body:body?JSON.stringify({...body,branch:S.branch}):undefined});
+  if(r.status===404&&method==="GET")return null;
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){
+    if(r.status===401)throw new Error("Jeton refusé (401). Vérifiez qu'il est correct et non expiré.");
+    if(r.status===403||r.status===404)throw new Error("Accès refusé. Le jeton doit avoir la permission « Contents : Read and write » sur ce dépôt.");
+    if(r.status===409||r.status===422)throw new Error("Conflit : le fichier a été modifié ailleurs. Rechargez la page puis recommencez.");
+    throw new Error(j.message||"Erreur "+r.status);
+  }
+  return j;
+}
+
+/* ---------- données ---------- */
+const EMPTY=()=>({name:"",phone:"",email:"",website:"",privacyUrl:"",address:"",hours:[],alerts:[],events:[],newsCategories:["Local","Fédération","Droits"],news:[],docCategories:["Tracts","Guides","Droits","Autres"],docs:[],ui:{}});
+function setPath(o,p,v){const k=p.split(".");let c=o;for(let i=0;i<k.length-1;i++)c=c[k[i]];c[k[k.length-1]]=v}
+function dirty(on=true){S.dirty=on;const s=$("#st");s.textContent=on?"Modifications non enregistrées":"Tout est enregistré";s.className="st"+(on?" d":"")}
+addEventListener("beforeunload",e=>{if(S.dirty){e.preventDefault();e.returnValue=""}});
+
+/* ---------- connexion ---------- */
+function loadSaved(){try{const s=JSON.parse(localStorage.getItem("adm")||"null");if(s){$("#repo").value=s.repo||"";$("#branch").value=s.branch||"";$("#dir").value=s.dir||"public/";$("#token").value=s.token||"";$("#remember").checked=true}}catch(e){}}
+async function connect(){
+  const err=$("#loginErr");err.textContent="";
+  S.repo=$("#repo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\.git$/,"").replace(/\/+$/,"");
+  S.token=$("#token").value.trim();
+  S.dir=$("#dir").value.trim().replace(/^\/+/,"")||"public/";if(!S.dir.endsWith("/"))S.dir+="/";
+  if(!/^[\w.-]+\/[\w.-]+$/.test(S.repo))return err.textContent="Indiquez le dépôt sous la forme compte/depot.";
+  if(!S.token)return err.textContent="Collez votre jeton GitHub.";
+  $("#connect").disabled=true;$("#connect").textContent="Connexion…";
+  try{
+    const rr=await fetch("https://api.github.com/repos/"+S.repo,{headers:hdr()});
+    if(rr.status===401)throw new Error("Jeton refusé (401).");
+    if(!rr.ok)throw new Error("Dépôt introuvable ou inaccessible avec ce jeton.");
+    const info=await rr.json();
+    if(info.permissions&&info.permissions.push===false)throw new Error("Ce jeton n'a pas le droit d'écrire dans ce dépôt.");
+    S.branch=$("#branch").value.trim()||info.default_branch||"main";
+    const f=await gh("GET",P("content.json"));
+    if(f){S.sha=f.sha;S.data={...EMPTY(),...JSON.parse(unb64(f.content))}}else{S.sha=null;S.data=EMPTY()}
+    const af=await gh("GET",P("app-config.json"));
+    if(af){S.appSha=af.sha;S.app=JSON.parse(unb64(af.content))}else{S.appSha=null;S.app={}}
+    prepare();
+    await extra.loadRemote();
+    S.localMode=false;
+    if(location.hash==="#planning"||location.hash==="#application")S.tab="app";
+    try{if($("#remember").checked)localStorage.setItem("adm",JSON.stringify({repo:S.repo,branch:$("#branch").value.trim(),dir:S.dir,token:S.token}));else localStorage.removeItem("adm")}catch(e){}
+    showEditor();
+    dirty(false);render();
+  }catch(e){err.textContent=e.message}
+  $("#connect").disabled=false;$("#connect").textContent="Se connecter";
+}
+function prepare(){
+    ["hours","alerts","events","news","docs","newsCategories","docCategories"].forEach(k=>{if(!Array.isArray(S.data[k]))S.data[k]=[]});
+    [...S.data.news,...S.data.docs].forEach(x=>{
+      if(!Array.isArray(x.attachments))x.attachments=[];
+      const old=x.pdf||x.url;
+      if(old&&!x.attachments.some(a=>a.url===old))x.attachments.push({name:old.split("/").pop()||"Fichier joint",url:old});
+      delete x.pdf;delete x.url;
+    });
+    if(!S.data.ui||typeof S.data.ui!=="object")S.data.ui={};
+    if(!S.app.primeSettings)S.app.primeSettings={};
+    if(!S.app.notationSettings)S.app.notationSettings={bonusEnabled:true};
+    if(!S.app.enabledFeatures||typeof S.app.enabledFeatures!=="object")S.app.enabledFeatures={};
+    if(!Array.isArray(S.app.globalPresets))S.app.globalPresets=[];
+    if(!Array.isArray(S.app.electionResults))S.app.electionResults=[];
+}
+function showEditor(){
+  $("#login").hidden=true;$("#editor").hidden=false;$("#bar").hidden=false;$("#logout").hidden=false;
+  $("#restoreDraft").hidden=!!S.localMode;
+  $("#modeInfo").textContent=S.localMode
+    ? "Brouillon sur cet appareil. Enregistrer conserve vos changements ici. Pour publier, revenez à la connexion GitHub puis chargez le brouillon."
+    : "Mode publication GitHub. L’aperçu reste local jusqu’à ce que vous cliquiez sur Publier.";
+  $("#save").textContent=S.localMode?"Enregistrer":"Publier";
+  $("#logout").textContent=S.localMode?"Fermer":"Déconnexion";
+}
+$("#connect").onclick=connect;
+$("#logout").onclick=()=>{if(S.dirty&&!confirm("Des modifications ne sont pas enregistrées. Fermer quand même ?"))return;if(S.localMode){S.dirty=false;location.replace("./admin.html");return}try{localStorage.removeItem("adm")}catch(e){}S.dirty=false;location.reload()};
+
+/* ---------- affichage ---------- */
+const inp=(k,label,v,o={})=>`<label>${label}</label>`+(o.area?`<textarea data-k="${k}" rows="${o.rows||4}">${esc(v)}</textarea>`:`<input data-k="${k}" type="${o.type||"text"}" value="${esc(v)}" placeholder="${esc(o.ph||"")}">`);
+const sel=(k,label,v,opts)=>{const l=opts.includes(v)||!v?opts:[...opts,v];return `<label>${label}</label><select data-k="${k}">${l.map(o=>`<option${o===v?" selected":""}>${esc(o)}</option>`).join("")}</select>`};
+const item=(l,i,title,inner)=>`<div class="item"><div class="ih"><b>${esc(title||"(sans titre)")}</b><span><button data-act="up" data-l="${l}" data-i="${i}" aria-label="Monter">↑</button><button data-act="down" data-l="${l}" data-i="${i}" aria-label="Descendre">↓</button><button class="del" data-act="del" data-l="${l}" data-i="${i}" aria-label="Supprimer">🗑</button></span></div>${inner}</div>`;
+const add=(l,txt)=>`<button class="btn alt" data-act="add" data-l="${l}">＋ ${txt}</button>`;
+const attachmentFields=(l,i,files=[])=>`<label>Pièces jointes</label><div class="meta">Tous les formats sont acceptés, jusqu’à 20 Mo par fichier. Vous pouvez aussi ajouter un lien.</div>`+
+  files.map((a,j)=>`<div class="item">${inp(`${l}.${i}.attachments.${j}.name`,"Nom affiché",a.name)}${inp(`${l}.${i}.attachments.${j}.url`,"Lien du fichier",a.url)}<button class="del" data-act="attach-remove" data-l="${l}" data-i="${i}" data-j="${j}">Retirer la pièce jointe</button></div>`).join("")+
+  `<div class="r2"><button class="btn alt sm" data-act="attach-upload" data-l="${l}" data-i="${i}">＋ Ajouter des fichiers</button><button class="btn alt sm" data-act="attach-link" data-l="${l}" data-i="${i}">＋ Ajouter un lien</button></div>`;
+const appInp=(k,label,v,o={})=>`<label>${label}</label>`+(o.area?`<textarea data-app="${k}" rows="${o.rows||4}">${esc(v)}</textarea>`:`<input data-app="${k}" type="${o.type||"text"}" value="${esc(v)}" placeholder="${esc(o.ph||"")}">`);
+const appSel=(k,label,v,opts)=>`<label>${label}</label><select data-app="${k}">${opts.map(o=>`<option value="${esc(o[0])}"${o[0]===v?" selected":""}>${esc(o[1])}</option>`).join("")}</select>`;
+const appCheck=(k,label,v)=>`<label style="display:flex;align-items:center;gap:8px;font-weight:500;margin:6px 0"><input data-app="${k}" type="checkbox" ${v?"checked":""} style="width:auto">${esc(label)}</label>`;
+const appFileField=(k,label,v)=>`<label>${label}</label><div class="r2"><input data-app="${k}" value="${esc(v)}" placeholder="./icons/logo.gif"><button class="btn alt sm" data-act="upload" data-app="${k}" data-folder="icons">📎 Choisir le logo</button></div>`;
+const appItem=(l,i,title,inner)=>`<div class="item"><div class="ih"><b>${esc(title||"Nouvel horaire")}</b><span><button data-act="up" data-l="${l}" data-scope="app" data-i="${i}" aria-label="Monter">↑</button><button data-act="down" data-l="${l}" data-scope="app" data-i="${i}" aria-label="Descendre">↓</button><button class="del" data-act="del" data-l="${l}" data-scope="app" data-i="${i}" aria-label="Supprimer">🗑</button></span></div>${inner}</div>`;
+const cats=(k,label,arr)=>`<label>${label}</label><input data-cat="${k}" value="${esc(arr.join(", "))}"><div class="meta">Séparées par des virgules.</div>`;
+const uiFields=[
+  ["Navigation",[["appSubtitle","Sous-titre de l'application"],["navHome","Onglet Accueil"],["navNews","Onglet Actualités"],["navDocs","Onglet Documents"],["navReport","Onglet Signalement"],["navPlanning","Onglet Planning"],["navTools","Onglet Outils"]]],
+  ["Accueil",[["homeQuickTitle","Titre des accès rapides"],["homeAgendaTitle","Titre de l'agenda"],["homeFeaturedTitle","Titre des actualités à la une"],["tileNewsTitle","Tuile Actualités — titre"],["tileNewsSub","Tuile Actualités — description"],["tileDocsTitle","Tuile Documents — titre"],["tileDocsSub","Tuile Documents — description"],["tileReportTitle","Tuile Signalement — titre"],["tileReportSub","Tuile Signalement — description"],["tileContactTitle","Tuile Contact — titre"],["tileContactSub","Tuile Contact — description"],["tilePlanningTitle","Tuile Planning — titre"],["tilePlanningSub","Tuile Planning — description"],["tileCountersTitle","Tuile Compteurs — titre"],["tileCountersSub","Tuile Compteurs — description"],["tileToolsTitle","Tuile Outils — titre"],["tileToolsSub","Tuile Outils — description"],["tileTrainingTitle","Tuile Formations — titre"],["tileTrainingSub","Tuile Formations — description"],["tileAdhesionTitle","Tuile Adhésion — titre"],["tileAdhesionSub","Tuile Adhésion — description"]]],
+  ["Fiche temps de travail",[["workIntroText","Paragraphe d'introduction"],["workRttText","Paragraphe RTT"],["workRttAbsenceText","Règle d'absence et de perte RTT"]]],
+  ["Pages",[["newsPageTitle","Titre de la page Actualités"],["newsEmpty","Message si aucune actualité"],["newsPdfButton","Bouton du PDF"],["docsPageTitle","Titre de la page Documents"],["docsSearch","Texte de recherche des documents"],["docsEmpty","Message si aucun document"],["contactPageTitle","Titre de la page Contact"],["phoneLabel","Libellé du téléphone"],["emailLabel","Libellé de l'e-mail"],["reportPageTitle","Titre de la page Signalement"],["reportIntroTitle","Titre du texte de signalement"],["reportIntroText","Texte d'introduction du signalement"],["reportButton","Bouton d'envoi du signalement"]]],
+];
+const featureLabels={page_contacts:"Page Contacts",bubble_deserts:"Bulle des desserts",tool_guide_vote:"Guide de vote",tool_sous_effectif:"Outil sous-effectif",tool_instances:"Activité des instances",page_chiffres:"Page Chiffres",tab_formations:"Onglet Formations",page_elections_pro:"Élections professionnelles",page_infos:"Page Informations",btn_manifeste:"Bouton Manifeste",tool_prime:"Calcul de prime",tool_notation:"Simulateur de notation",tool_fiche_paie:"Guide fiche de paie",tool_reforme_maladie:"Réforme maladie",tool_canicule:"Obligations canicule",tool_droits_resume:"Résumé des droits",tool_avancement_grade:"Avancement de grade",tool_management_pathogene:"Management pathogène",tool_mutuelle:"Prise en charge mutuelle",tool_maladie:"Outil maladie historique",tool_guide_nouveaux:"Guide des nouveaux",tool_contractuels_pdf:"Documents contractuels",tool_retrait_portable:"Retrait du portable",tool_desiderata:"Désidératas",tool_adhesion:"Adhésion",tool_greve:"Grève",tool_soins_gratuits:"Soins gratuits",tool_referent_alerte:"Référent alerte",tool_violence:"Signalement violence",tool_discrimination:"Signalement discrimination",tool_exposition:"Signalement exposition",tool_agir:"Outil Agir",tool_lettre_alerte:"Lettre d'alerte",tool_point_indice:"Point d'indice",tool_gel_point:"Gel du point",tool_partage:"Partage",tool_export_pdf:"Export PDF",tool_export_ics:"Export calendrier",tract_acces_soins:"Tract accès aux soins",tract_conges:"Tract congés",tract_notation:"Tract notation"};
+featureLabels.page_elections_pro="Élections professionnelles (contenu à renseigner)";
+const presetTypes=[["WORK","Travail de jour"],["NIGHT","Travail de nuit"],["RTT","RTT"],["CA","Congé annuel"],["RCA_PREV","Report de congés"],["RH","Repos hebdomadaire"],["FE","Repos férié"],["GREVE","Grève"],["GREVE_ASSIGNE","Grève assignée"],["SYNDICAL","Temps syndical"],["FORMATION","Formation"],["FORMATION_SYNDICALE","Formation syndicale"],["MALADIE","Maladie"],["MATERNITE","Maternité"],["CET","CET"],["ABSENCE","Absence"],["CONGE_FAMILY","Garde d'enfant"],["RP","Repos partiel"],["RC","Récupération"],["RS","Repos supplémentaire"],["AT","Accident du travail / maladie pro"],["CH","Congés hormonaux"]];
+
+function render(){
+  $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===S.tab));
+  const d=S.data;let h="";
+  if(S.tab==="tree"){h=extra.tree()}
+  else if(S.tab==="images"){h=extra.images()}
+  else if(S.tab==="texts"){h=extra.texts()}
+  else if(S.tab==="media"){h=extra.media()}
+  else if(S.tab==="layout"){h=extra.layout()}
+  else if(S.tab==="infos"){
+    h=`<div class="card">${inp("name","Nom du syndicat",d.name)}${inp("phone","Téléphone",d.phone,{type:"tel"})}${inp("email","E-mail (reçoit aussi les signalements)",d.email,{type:"email"})}${inp("address","Adresse (facultatif)",d.address,{area:1,rows:2})}${inp("website","Site web (facultatif)",d.website,{type:"url"})}${inp("privacyUrl","Lien de la politique de confidentialité (facultatif)",d.privacyUrl,{type:"url"})}</div>
+    <h2>Horaires et permanences</h2>`+d.hours.map((x,i)=>item("hours",i,x[0],inp(`hours.${i}.0`,"Jour / créneau",x[0],{ph:"Lundi – Vendredi"})+inp(`hours.${i}.1`,"Horaire",x[1],{ph:"9h00 – 17h00"}))).join("")+add("hours","Ajouter un horaire");
+  }else if(S.tab==="home"){
+    h=`<h2>Alertes affichées en haut de l'accueil</h2><div class="meta" style="margin-bottom:10px">Pour une information urgente. Supprimez l'alerte quand elle n'est plus utile. Les deux actualités les plus récentes s'affichent automatiquement sous « À la une ».</div>`+d.alerts.map((x,i)=>item("alerts",i,x.title,inp(`alerts.${i}.title`,"Titre",x.title)+inp(`alerts.${i}.text`,"Message",x.text,{area:1,rows:3}))).join("")+add("alerts","Ajouter une alerte")+
+      `<h2>Textes et intitulés des onglets</h2><div class="meta" style="margin-bottom:10px">Modifiez ici les titres du menu, des tuiles d'accueil et des pages.</div>`+
+      uiFields.map(([group,fields])=>`<div class="card"><h2>${esc(group)}</h2>${fields.map(([k,label])=>inp(`ui.${k}`,label,d.ui[k]||"",{area:k==="reportIntroText"||k.startsWith("work"),rows:k.startsWith("work")?5:3})).join("")}</div>`).join("");
+  }else if(S.tab==="news"){
+    h=`<div class="card">${cats("newsCategories","Catégories d'actualités",d.newsCategories)}</div><h2>Actualités</h2>`+d.news.map((x,i)=>item("news",i,x.title,sel(`news.${i}.cat`,"Catégorie",x.cat,d.newsCategories)+inp(`news.${i}.date`,"Date",x.date,{type:"date"})+inp(`news.${i}.title`,"Titre",x.title)+inp(`news.${i}.body`,"Texte",x.body,{area:1,rows:6})+attachmentFields("news",i,x.attachments))).join("")+add("news","Ajouter une actualité");
+  }else if(S.tab==="docs"){
+    h=`<div class="card">${cats("docCategories","Catégories de documents",d.docCategories)}</div><h2>Documents</h2>`+d.docs.map((x,i)=>item("docs",i,x.title,inp(`docs.${i}.title`,"Titre",x.title)+sel(`docs.${i}.cat`,"Catégorie",x.cat,d.docCategories)+inp(`docs.${i}.type`,"Badge (PDF, DOC…)",x.type)+attachmentFields("docs",i,x.attachments))).join("")+add("docs","Ajouter un document");
+  }else if(S.tab==="events"){
+    h=`<h2>Agenda du syndicat</h2><div class="meta" style="margin-bottom:10px">Réunions, permanences, assemblées. Les événements passés disparaissent tout seuls.</div>`+d.events.map((x,i)=>item("events",i,x.title,inp(`events.${i}.date`,"Date",x.date,{type:"date"})+inp(`events.${i}.time`,"Heure",x.time,{ph:"12h30"})+inp(`events.${i}.title`,"Titre",x.title)+inp(`events.${i}.place`,"Lieu",x.place))).join("")+add("events","Ajouter un événement");
+  }else{
+    const a=S.app||{}, primes=a.primeSettings||{}, features=a.enabledFeatures||{}, presets=Array.isArray(a.globalPresets)?a.globalPresets:[], elections=Array.isArray(a.electionResults)?a.electionResults:[];
+    h=`<div class="card"><h2>Identité de l'application</h2>${inp("name","Nom affiché dans l'application",d.name)}${appFileField("logoUrl","Logo (le fichier GIF transparent est déjà prêt)",a.logoUrl||"./icons/logo-cgt-transparent.gif")}<div class="meta">Le logo est affiché dans l'en-tête et à l'écran de connexion. Vous pouvez choisir un autre GIF, PNG ou JPG.</div></div>
+      <div class="card"><h2>Valeurs proposées aux nouveaux profils</h2><div class="r2">${appInp("defaultWeeklyTarget","Heures hebdomadaires",a.defaultWeeklyTarget??35,{type:"number"})}${appInp("defaultRttDays","Jours RTT",a.defaultRttDays??0,{type:"number"})}</div>${appSel("defaultView","Vue du calendrier",a.defaultView||"month",[["month","Mois"],["week","Semaine"],["day","Jour"],["year","Année"]])}${appSel("schoolZone","Zone scolaire",a.schoolZone||"B",[["A","Zone A"],["B","Zone B"],["C","Zone C"],["none","Aucune"]])}${appInp("publicCalendarUrl","Lien du calendrier public",a.publicCalendarUrl||"",{type:"url",ph:"https://…"})}${appCheck("showReligiousHolidays","Afficher les jours fériés religieux",a.showReligiousHolidays!==false)}${appCheck("showAlsaceLorraineHolidays","Afficher les jours fériés supplémentaires",!!a.showAlsaceLorraineHolidays)}</div>
+      <div class="card"><h2>Coordonnées et réseaux dans Planning+</h2>${inp("phone","Téléphone",d.phone,{type:"tel"})}${inp("email","E-mail",d.email,{type:"email"})}${inp("website","Site web",d.website,{type:"url"})}${appInp("facebookUrl","Facebook",a.facebookUrl||"",{type:"url"})}${appInp("instagramUrl","Instagram",a.instagramUrl||"",{type:"url"})}${appInp("whatsappUrl","WhatsApp",a.whatsappUrl||"",{type:"url"})}${appInp("youtubeUrl","YouTube",a.youtubeUrl||"",{type:"url"})}</div>
+      <div class="card"><h2>Prime de service</h2>${appInp("primeSettings.labelAnnee","Intitulé",primes.labelAnnee||"") }<div class="r2">${appInp("primeSettings.valeurPoint","Valeur du point",primes.valeurPoint??2.4657,{type:"number"})}${appInp("primeSettings.ajoutNote","Ajout de note",primes.ajoutNote??1.95,{type:"number"})}</div><div class="r2">${appInp("primeSettings.joursTotal","Nombre de jours",primes.joursTotal??140,{type:"number"})}${appInp("primeSettings.tauxCrds","Taux CRDS",primes.tauxCrds??0.005,{type:"number"})}</div><div class="r2">${appInp("primeSettings.tauxCsgDed","Taux CSG déductible",primes.tauxCsgDed??0.068,{type:"number"})}${appInp("primeSettings.tauxCsgNonDed","Taux CSG non déductible",primes.tauxCsgNonDed??0.024,{type:"number"})}</div></div>
+      <div class="card"><h2>Modules et outils visibles</h2><div class="grid">${Object.keys(features).sort().map(k=>appCheck(`enabledFeatures.${k}`,featureLabels[k]||k,features[k]!==false)).join("")}</div></div>
+      <h2>Horaires et codes proposés aux nouveaux profils</h2><div class="meta" style="margin-bottom:10px">Les horaires personnels déjà saisis restent sur le téléphone. Ces choix servent de valeurs de départ pour les nouveaux profils.</div>`+
+      presets.map((x,i)=>appItem("globalPresets",i,x.label,appInp(`globalPresets.${i}.label`,"Nom",x.label)+appInp(`globalPresets.${i}.shortLabel`,"Abréviation",x.shortLabel)+`<div class="r2">${appInp(`globalPresets.${i}.startTime`,"Début",x.startTime,{type:"time"})}${appInp(`globalPresets.${i}.endTime`,"Fin",x.endTime,{type:"time"})}</div><div class="r2">${appInp(`globalPresets.${i}.durationHours`,"Amplitude (heures)",x.durationHours,{type:"number"})}${appInp(`globalPresets.${i}.tteValue`,"Temps de travail effectif",x.tteValue??0,{type:"number"})}</div>${appSel(`globalPresets.${i}.type`,"Type",x.type||"WORK",presetTypes)}`)).join("")+`<button class="btn alt" data-act="add" data-scope="app" data-l="globalPresets">＋ Ajouter un horaire</button>`+
+      `<div class="card" style="margin-top:18px"><h2>Résultats électoraux</h2>${appInp("electionComment","Commentaire",a.electionComment||"",{area:1,rows:3})}`+
+      elections.map((x,i)=>appItem("electionResults",i,x.name,appInp(`electionResults.${i}.name`,"Organisation",x.name)+`<div class="r2">${appInp(`electionResults.${i}.score`,"Pourcentage",x.score,{type:"number"})}${appInp(`electionResults.${i}.seats`,"Sièges",x.seats,{type:"number"})}</div>${appInp(`electionResults.${i}.color`,"Couleur",x.color||"#E30613",{type:"color"})}`)).join("")+`<button class="btn alt" data-act="add" data-scope="app" data-l="electionResults">＋ Ajouter une organisation</button></div>`;
+  }
+  $("#panel").innerHTML=h;
+  if(S.tab==="news"||S.tab==="docs"){
+    const cards=[...$("#panel").children].filter(el=>el.classList.contains("item"));
+    cards.forEach((card,i)=>card.insertAdjacentHTML("beforeend",extra.mediaAttachment(S.tab,i)));
+  }
+  if(S.tab==="app"){
+    const picker=extra.logoPicker();
+    if(picker)$("#panel").insertAdjacentHTML("afterbegin",'<div class="card">'+picker+'</div>');
+  }
+}
+$("#tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(b){S.tab=b.dataset.tab;history.replaceState(null,"","#"+S.tab);render();scrollTo(0,0)}};
+
+/* saisie */
+$("#panel").addEventListener("input",e=>{
+  if(extra.input(e))return;
+  const k=e.target.dataset.k;if(k){setPath(S.data,k,e.target.value);dirty()}
+  const ak=e.target.dataset.app;if(ak){let v=e.target.type==="checkbox"?e.target.checked:e.target.value;if(e.target.type==="number")v=v===""?0:Number(v);setPath(S.app,ak,v);dirty()}
+  const c=e.target.dataset.cat;if(c){S.data[c]=e.target.value.split(",").map(s=>s.trim()).filter(Boolean);dirty()}
+});
+$("#panel").addEventListener("change",e=>{extra.change(e);if(e.target.dataset.cat)render()});
+$("#panel").addEventListener("toggle",e=>extra.treeToggle(e),true);
+
+/* ajout, suppression, déplacement, envoi de fichier */
+const maxId=()=>S.data.news.reduce((m,n)=>Math.max(m,Number(n.id)||0),0)+1;
+const NEW={
+  hours:()=>["",""],alerts:()=>({title:"",text:""}),
+  news:()=>({id:maxId(),cat:S.data.newsCategories[0]||"",date:today(),title:"",body:"",attachments:[]}),
+  docs:()=>({title:"",cat:S.data.docCategories[0]||"",type:"DOC",attachments:[]}),
+  events:()=>({date:today(),time:"",title:"",place:""})
+};
+const APP_NEW={
+  globalPresets:()=>({id:"admin-"+Date.now(),label:"Nouvel horaire",shortLabel:"N",startTime:"08:00",endTime:"16:00",durationHours:8,type:"WORK",color:"bg-blue-100 text-blue-700 border-blue-200",tteValue:7}),
+  electionResults:()=>({id:"result-"+Date.now(),name:"",score:0,seats:0,color:"#E30613"})
+};
+$("#panel").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  if(extra.click(b))return;
+  const act=b.dataset.act,l=b.dataset.l,i=Number(b.dataset.i),app=b.dataset.scope==="app",data=app?S.app:S.data;
+  if(act==="add"){const maker=app?APP_NEW[l]:NEW[l];if(!maker)return;const it=maker();if(l==="news")data[l].unshift(it);else data[l].push(it);dirty();render()}
+  else if(act==="del"){
+    if(!confirm("Supprimer cet élément ?"))return;
+    const it=data[l][i],f=it&&(it.pdf||it.url);
+    if(typeof f==="string"&&f.startsWith("docs/")&&confirm("Supprimer aussi le fichier « "+f+" » du dépôt ?\n\nOK = supprimer le fichier\nAnnuler = le garder"))S.del.push(f);
+    data[l].splice(i,1);dirty();render();
+  }else if(act==="up"||act==="down"){
+    const a=data[l],j=act==="up"?i-1:i+1;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];dirty();render();
+  }else if(act==="attach-link"){
+    const files=S.data[l][i].attachments||(S.data[l][i].attachments=[]);files.push({name:"",url:""});dirty();render();
+  }else if(act==="attach-remove"){
+    S.data[l][i].attachments.splice(Number(b.dataset.j),1);dirty();render();
+  }else if(act==="attach-upload"){
+    S.mediaUpload=false;S.attach={l,i};S.up=null;S.uploadFolder="docs";$("#file").multiple=true;$("#file").click();
+  }else if(act==="upload"){
+    S.mediaUpload=false;S.attach=null;$("#file").multiple=false;S.up=b.dataset.k||("app."+b.dataset.app);S.uploadFolder=b.dataset.folder||"docs";$("#file").click()
+  }
+});
+const slug=n=>{const m=n.match(/^(.*?)(\.[^.]*)?$/);const base=(m[1]||"fichier").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"fichier";return [base,(m[2]||"").toLowerCase().replace(/[^a-z0-9.]/g,"")]};
+async function upload(f,folder){
+  if(S.localMode)return extra.readFile(f);
+  const [base,ext]=slug(f.name);let name=base+ext;
+  if(await gh("GET",P(folder+"/"+name)))name=base+"-"+Date.now().toString(36)+ext;
+  await gh("PUT",P(folder+"/"+name),{message:"Ajout du fichier "+name,content:await fileB64(f)});
+  return folder+"/"+name;
+}
+$("#file").addEventListener("change",async e=>{
+  if(await extra.files(e))return;
+  if(S.attach){
+    const files=Array.from(e.target.files),target=S.attach;S.attach=null;e.target.value="";
+    const item=S.data[target.l][target.i];if(!item||!files.length)return;
+    const errors=[];
+    for(const f of files){
+      if(f.size>90*1024*1024){errors.push(f.name+" dépasse 90 Mo");continue}
+      toast("Envoi de "+f.name+"…");
+      try{
+        const url=await upload(f,"docs");(item.attachments||(item.attachments=[])).push({name:f.name,url,originalName:f.name});
+        if(target.l==="docs"&&item.attachments.length===1)item.type=(f.name.split(".").pop()||"DOC").toUpperCase().slice(0,4);
+        dirty();
+      }catch(err){errors.push(f.name+" : "+err.message)}
+    }
+    render();if(errors.length)alert("Certains fichiers n’ont pas été envoyés :\n"+errors.join("\n"));else toast("Fichiers envoyés ✓ (pensez à Enregistrer)");
+    return;
+  }
+  const f=e.target.files[0];e.target.value="";if(!f||!S.up)return;
+  if(f.size>90*1024*1024)return toast("Fichier trop gros (90 Mo maximum)");
+  if(S.uploadFolder==="icons"&&!/\.(gif|png|jpe?g|webp|svg|avif|bmp|ico)$/i.test(f.name))return toast("Choisissez un fichier image.");
+  toast("Envoi de "+f.name+"…");
+  try{
+    const url=await upload(f,S.uploadFolder);if(S.up.startsWith("app."))setPath(S.app,S.up.slice(4),url.startsWith("data:")?url:"./"+url);else setPath(S.data,S.up,url);
+    if(S.up.endsWith(".url"))setPath(S.data,S.up.slice(0,-4)+".type",(url.split(".").pop()||"").toUpperCase().slice(0,4));
+    dirty();render();toast("Fichier envoyé ✓ (pensez à Enregistrer)");
+  }catch(err){alert("Échec de l'envoi : "+err.message)}
+});
+
+/* enregistrement */
+async function save(){
+  if(S.localMode){
+    try{await extra.saveDraft();dirty(false);toast("Brouillon enregistré sur cet appareil");}catch(e){alert("Brouillon non enregistré : "+e.message)}
+    return;
+  }
+  const btn=$("#save");btn.disabled=true;btn.textContent="Enregistrement…";
+  try{
+    await extra.materialize();
+    const d=S.data;
+    S.app.institutionName=d.name||S.app.institutionName||"CH Béthune/Beuvry";
+    S.app.contactPhone=d.phone||"";
+    S.app.contactEmail=d.email||"";
+    S.app.websiteUrl=d.website||"";
+    d.news.forEach(n=>{if(!n.pdf)delete n.pdf});
+    const body={message:"Mise à jour du contenu (administration)",content:b64(JSON.stringify(d,null,2)+"\n")};
+    if(S.sha)body.sha=S.sha;
+    const j=await gh("PUT",P("content.json"),body);S.sha=j.content.sha;
+    const appBody={message:"Mise à jour des réglages de l'application",content:b64(JSON.stringify(S.app,null,2)+"\n")};
+    if(S.appSha)appBody.sha=S.appSha;
+    const aj=await gh("PUT",P("app-config.json"),appBody);S.appSha=aj.content.sha;
+    await extra.saveRemote();
+    const failed=[],json=JSON.stringify(d);
+    for(const f of S.del){
+      if(json.includes('"'+f+'"'))continue;
+      try{const g=await gh("GET",P(f));if(g)await gh("DELETE",P(f),{message:"Suppression de "+f,sha:g.sha})}catch(e){failed.push(f)}
+    }
+    S.del=[];dirty(false);
+    toast(failed.length?"Enregistré, mais fichiers non supprimés : "+failed.join(", "):"Enregistré ✓ Visible dans 1 à 2 minutes");
+  }catch(e){alert("Échec de l'enregistrement : "+e.message)}
+  btn.disabled=false;btn.textContent="Publier";
+}
+$("#save").onclick=save;
+const extra=window.CgtEditorTools({S,$,esc,inp,dirty,render,toast,gh,P,b64,unb64,upload,prepare,showEditor});
+$("#local").onclick=extra.openLocal;
+$("#restoreDraft").onclick=extra.restoreDraft;
+$("#previewDraft").onclick=extra.preview;
+$("#file").addEventListener("cancel",()=>{S.mediaUpload=false;S.attach=null;S.up=null});
+loadSaved();
+if(location.hash==="#local")extra.openLocal();
+</script>
+</body>
+</html>
