@@ -3,7 +3,11 @@ import react from '@vitejs/plugin-react';
 import { textContentPlugin } from './tools/text-plugin.mjs';
 
 export default defineConfig({
-  base: './',
+  base: '/CGT/',
   plugins: [textContentPlugin(), react()],
-  build: { outDir: 'dist', emptyOutDir: true, assetsDir: 'assets' },
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+    assetsDir: 'assets'
+  },
 });
