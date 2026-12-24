@@ -6,21 +6,42 @@
   "privacyUrl": "",
   "address": "",
   "hours": [],
-  "alerts": [],
+  "alerts": [
+    {
+      "title": "Application",
+      "text": "Bonjour à toutes et à tous,\n\nJe suis heureux de vous présenter cette application, fruit d'un travail de collaboration avec plusieurs syndicats qui m'ont permis de la concevoir et de la mettre à votre disposition.\n\nCette application est la vôtre !\n\nElle est évolutive, et toutes vos idées, suggestions et propositions d'amélioration sont les bienvenues.\n\nImportant : pour profiter pleinement de ses fonctionnalités, il est nécessaire de l'installer. Cela lui permettra notamment de conserver vos données pour assurer le suivi et la mise à jour de vos plannings, RTT et congés annuels (CA).\n\nVous y trouverez également de nombreuses réponses aux questions que vous vous posez sur vos droits et votre quotidien professionnel.\n\nJe vous laisse maintenant le plaisir de la découvrir, de l'explorer et surtout de vous l'approprier !\n\nBonne découverte à toutes et à tous !\n\nChristophe"
+    }
+  ],
   "events": [],
   "newsCategories": [
     "Local",
     "Fédération",
     "Droits"
   ],
-  "news": [],
+  "news": [
+    {
+      "id": 1,
+      "cat": "Local",
+      "date": "2026-12-24",
+      "title": "",
+      "body": "",
+      "attachments": []
+    }
+  ],
   "docCategories": [
     "Tracts",
     "Guides",
     "Droits",
     "Autres"
   ],
-  "docs": [],
+  "docs": [
+    {
+      "title": "",
+      "cat": "Tracts",
+      "type": "DOC",
+      "attachments": []
+    }
+  ],
   "ui": {
     "appSubtitle": "Infos syndicales & Planning+",
     "navHome": "Accueil",
