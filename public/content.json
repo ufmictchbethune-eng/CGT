@@ -36,10 +36,16 @@
   ],
   "docs": [
     {
-      "title": "",
+      "title": "Merci",
       "cat": "Tracts",
-      "type": "DOC",
-      "attachments": []
+      "type": "JPG",
+      "attachments": [
+        {
+          "name": "affiche-remerciement.jpg",
+          "url": "docs/affiche-remerciement-my1okb0c.jpg",
+          "originalName": "affiche-remerciement.jpg"
+        }
+      ]
     }
   ],
   "ui": {
