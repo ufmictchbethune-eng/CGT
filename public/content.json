@@ -23,9 +23,15 @@
       "id": 1,
       "cat": "Local",
       "date": "2026-12-24",
-      "title": "",
+      "title": "Merci",
       "body": "",
-      "attachments": []
+      "attachments": [
+        {
+          "name": "affiche-remerciement.jpg",
+          "url": "docs/affiche-remerciement-my1o8zjr.jpg",
+          "originalName": "affiche-remerciement.jpg"
+        }
+      ]
     }
   ],
   "docCategories": [
