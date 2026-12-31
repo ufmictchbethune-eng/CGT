@@ -171,9 +171,9 @@
     "tool_avancement_grade": true,
     "tool_management_pathogene": true,
     "tool_mutuelle": true,
-    "tool_maladie": false,
+    "tool_maladie": true,
     "tool_guide_nouveaux": true,
-    "tool_contractuels_pdf": false,
+    "tool_contractuels_pdf": true,
     "tool_retrait_portable": true,
     "tool_desiderata": true,
     "tool_adhesion": true,
@@ -190,9 +190,9 @@
     "tool_partage": true,
     "tool_export_pdf": true,
     "tool_export_ics": true,
-    "tract_acces_soins": false,
-    "tract_conges": false,
-    "tract_notation": false
+    "tract_acces_soins": true,
+    "tract_conges": true,
+    "tract_notation": true
   },
   "electionResults": []
 }
