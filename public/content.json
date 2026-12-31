@@ -4,8 +4,13 @@
   "email": "cgt.chbethune@gmail.com",
   "website": "",
   "privacyUrl": "",
-  "address": "",
-  "hours": [],
+  "address": "27 rue Delbecque 62660 Beuvry",
+  "hours": [
+    [
+      "Lundi / Vendredi",
+      "8h30 - 17h30"
+    ]
+  ],
   "alerts": [
     {
       "title": "Application",
