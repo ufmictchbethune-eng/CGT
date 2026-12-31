@@ -21,12 +21,12 @@
       "id": "1",
       "label": "Matin",
       "shortLabel": "M",
-      "startTime": "07:00",
-      "endTime": "14:42",
-      "durationHours": 7.7,
+      "startTime": "06:30",
+      "endTime": "14:15",
+      "durationHours": 7.5,
       "type": "WORK",
       "color": "bg-red-50 text-red-600 border-red-200",
-      "tteValue": 7
+      "tteValue": 7.5
     },
     {
       "id": "41",
@@ -41,10 +41,10 @@
     },
     {
       "id": "42",
-      "label": "7h30",
+      "label": "AM",
       "shortLabel": "7h30",
-      "startTime": "13:30",
-      "endTime": "21:00",
+      "startTime": "14:00",
+      "endTime": "21:30",
       "durationHours": 7.5,
       "type": "WORK",
       "color": "bg-blue-100 text-blue-700 border-blue-200",
@@ -70,7 +70,7 @@
       "durationHours": 10,
       "type": "NIGHT",
       "color": "bg-gray-800 text-white border-gray-900",
-      "tteValue": 10.76
+      "tteValue": 10
     },
     {
       "id": "30",
@@ -95,17 +95,6 @@
       "tteValue": 12.76
     },
     {
-      "id": "40",
-      "label": "Jour (+18m pers.)",
-      "shortLabel": "J18",
-      "startTime": "08:00",
-      "endTime": "16:00",
-      "durationHours": 8,
-      "type": "WORK",
-      "color": "bg-blue-100 text-blue-700 border-blue-200",
-      "tteValue": 7.3
-    },
-    {
       "id": "5",
       "label": "RTT",
       "shortLabel": "RTT",
@@ -126,6 +115,28 @@
       "type": "CA",
       "color": "bg-green-100 text-green-700 border-green-200",
       "tteValue": 0
+    },
+    {
+      "id": "admin-1798714207231",
+      "label": "Nuit (pour ceux qui n'appartiennent pas à l'équipe de nuit)",
+      "shortLabel": "N",
+      "startTime": "21:00",
+      "endTime": "07:00",
+      "durationHours": 10,
+      "type": "WORK",
+      "color": "bg-blue-100 text-blue-700 border-blue-200",
+      "tteValue": 10.76
+    },
+    {
+      "id": "admin-1798714282812",
+      "label": "SYNDICAT",
+      "shortLabel": "SYND",
+      "startTime": "08:00",
+      "endTime": "16:00",
+      "durationHours": 8,
+      "type": "WORK",
+      "color": "bg-blue-100 text-blue-700 border-blue-200",
+      "tteValue": 7.5
     }
   ],
   "primeSettings": {
