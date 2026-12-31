@@ -97,6 +97,7 @@
     "reportPageTitle": "Signalement",
     "reportIntroTitle": "Signaler une difficulté",
     "reportIntroText": "Décrivez la situation rencontrée. Seul le champ « Message » est obligatoire ; vous pouvez rester anonyme.",
-    "reportButton": "Envoyer le signalement"
+    "reportButton": "Envoyer le signalement",
+    "hiddenHomeTiles": "training"
   }
 }
