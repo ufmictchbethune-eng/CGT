@@ -1,6 +1,6 @@
 {
-  "defaultWeeklyTarget": 35,
-  "defaultRttDays": 0,
+  "defaultWeeklyTarget": 37.5,
+  "defaultRttDays": 15,
   "defaultView": "month",
   "schoolZone": "B",
   "showAlsaceLorraineHolidays": false,
@@ -10,7 +10,7 @@
   "contactEmail": "cgt.chbethune@gmail.com",
   "contactPhone": "03 21 64 43 03",
   "websiteUrl": "",
-  "facebookUrl": "",
+  "facebookUrl": "https://www.facebook.com/cgtchbethune",
   "instagramUrl": "",
   "tiktokUrl": "",
   "whatsappUrl": "",
