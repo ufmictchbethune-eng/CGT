@@ -691,7 +691,6 @@ const MesDroitsResume: React.FC<{ state: AppState }> = ({ state }) => {
 
       </div>
 
-      {/* CGT CONTACT CARD - SITE PHONE & EMAILS */}
       <div className="bg-[#1A1F25] p-10 rounded-[3.5rem] text-white shadow-2xl space-y-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -707,36 +706,6 @@ const MesDroitsResume: React.FC<{ state: AppState }> = ({ state }) => {
             Tous les contacts
           </button>
         </div>
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[10px] font-bold opacity-90">
-          <div className="border-l-2 border-red-500 pl-3 space-y-0.5">
-            <span className="block text-gray-400 text-[8px] uppercase">Hôtel-Dieu</span>
-            <span className="block text-white">05.61.77.84.70</span>
-            <span className="block text-gray-500 font-normal">cgt.chbethune@gmail.com</span>
-          </div>
-
-          <div className="border-l-2 border-red-500 pl-3 space-y-0.5">
-            <span className="block text-gray-400 text-[8px] uppercase">Purpan haut</span>
-            <span className="block text-white">05.61.77.77.08</span>
-            <span className="block text-gray-500 font-normal">cgt.chbethune@gmail.com</span>
-          </div>
-
-          <div className="border-l-2 border-red-500 pl-3 space-y-0.5">
-            <span className="block text-gray-400 text-[8px] uppercase">Purpan plaine (HE, PDV...)</span>
-            <span className="block text-white">05.61.77.10.88</span>
-            <span className="block text-gray-500 font-normal">cgt.chbethune@gmail.com</span>
-          </div>
-
-          <div className="border-l-2 border-red-500 pl-3 space-y-0.5">
-            <span className="block text-gray-400 text-[8px] uppercase">Rangueil</span>
-            <span className="block text-white">05.61.32.25.67</span>
-            <span className="block text-gray-500 font-normal">cgt.chbethune@gmail.com</span>
-          </div>
-        </div>
-
-        <p className="text-[10px] text-gray-400 text-center font-normal pt-4 border-t border-white/5">
-          Pour les autres sites (Larrey, La Grave, IUCT...), consultez la rubrique Contacts.
-        </p>
       </div>
 
       <div className="text-center py-6">
