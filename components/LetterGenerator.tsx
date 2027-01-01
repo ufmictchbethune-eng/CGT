@@ -31,16 +31,14 @@ const TEMPLATES: LetterTemplate[] = [
     id: 'entretien-rh',
     title: "Entretien RH Accompagné",
     icon: "fa-user-shield",
-    description: "Demander un entretien auprès de votre hiérarchie ou des RH en précisant votre droit à l'accompagnement syndical.",
+    description: "Demander un entretien auprès des ressources humaines en précisant votre droit à l'accompagnement syndical.",
     articles: ["Article L. 511-1 du CGFP"],
     fields: [
       { id: 'nom', label: 'Votre Nom complet', type: 'text', placeholder: 'Jean Dupont' },
       { id: 'service', label: 'Votre Service / Unité', type: 'text', placeholder: 'Médecine interne, 3ème étage' },
-      { id: 'destinataire', label: 'Destinataire', type: 'select', options: ['Direction des Ressources Humaines', 'Cadre de Santé', 'Direction de Pôle'] },
       { id: 'motif', label: 'Motif de la demande', type: 'textarea', placeholder: 'Sujet que vous souhaitez aborder (conditions de travail, projet de carrière, etc.)' },
     ],
-    generate: (data, inst) => `À l'attention de la ${data.destinataire || 'hiérarchie'} 
-${inst}
+    generate: (data, inst) => `À l'attention de Monsieur, ou Madame, le directeur ou directrice des ressources humaines du CH Béthune/Beuvry
 
 Objet : Demande d'entretien formel
 
@@ -116,7 +114,7 @@ Ce danger présente un risque immédiat pour la santé et la sécurité des agen
 
 Je vous demande de procéder immédiatement à une enquête et de prendre les mesures conservatoires nécessaires.
 
-Fait à ${inst}, le ${new Date().toLocaleDateString('fr-FR')} ${new Date().toLocaleTimeString('fr-FR')}
+Fait à Beuvry, le ${new Date().toLocaleDateString('fr-FR')} ${new Date().toLocaleTimeString('fr-FR')}
 Signature : ${data.nom || "[Votre Nom]"}`
   },
   {
@@ -164,7 +162,7 @@ ${data.nom || "[Votre Nom]"}`
       { id: 'nature', label: 'Nature des faits', type: 'select', options: ['Menaces', 'Violence physique', 'Injures/Diffamation', 'Harcèlement moral'] },
       { id: 'details', label: 'Résumé des faits', type: 'textarea', placeholder: 'Décrivez brièvement ce qu\'il s\'est passé et qui est impliqué...' },
     ],
-    generate: (data, inst) => `À l'attention de Monsieur le Directeur Général du ${inst}
+    generate: (data, inst) => `À l'attention de Monsieur le Directeur Général du centre hospitalier de Béthune-Beuvry
 
 Objet : Demande d'octroi de la protection fonctionnelle
 
@@ -183,7 +181,7 @@ Je reste à votre disposition pour vous fournir tout élément complémentaire (
 
 Je vous prie de recevoir, Monsieur le Directeur Général, l'assurance de ma considération distinguée.
 
-Fait à ${inst}, le ${new Date().toLocaleDateString('fr-FR')}
+Fait à Beuvry, le ${new Date().toLocaleDateString('fr-FR')}
 Signature : ${data.nom || "[Votre Nom]"}`
   }
 ];

@@ -129,20 +129,6 @@ const GuideNouveaux: React.FC<{ state: AppState; site: SiteContent }> = ({ state
         </Section>
       </div>
 
-      {(state.config.enabledFeatures?.tract_conges ?? true) && (
-        <div className="bg-red-50 p-10 rounded-[4rem] border-2 border-[#E30613] text-center space-y-6">
-          <h4 className="text-[11px] font-black text-[#E30613] uppercase tracking-widest">Tract complet à télécharger</h4>
-          <a 
-            href="https://ufmictchbethune-eng.github.io/CGT-CH-BETHUNE"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-[#E30613] text-white px-10 py-5 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl active:scale-95 transition-all"
-          >
-            <i className="fa-solid fa-file-pdf text-xl"></i> Télécharger le PDF
-          </a>
-        </div>
-      )}
-
       <div className="text-center py-8">
         <p className="text-[9px] text-gray-400 font-black uppercase tracking-widest">CGT {state.config.institutionName?.toUpperCase() || 'CH BÉTHUNE/BEUVRY'} • GUIDE TEMPS DE TRAVAIL 2026</p>
       </div>

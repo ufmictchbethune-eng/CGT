@@ -7038,18 +7038,6 @@
     "original": " de l’année suivante (N+1)."
   },
   {
-    "id": "d5004ceadc153342adc1",
-    "group": "components/GuideNouveaux.tsx",
-    "kind": "Texte affiché",
-    "original": "Tract complet à télécharger"
-  },
-  {
-    "id": "a217e799d84af4a57026",
-    "group": "components/GuideNouveaux.tsx",
-    "kind": "Texte affiché",
-    "original": " Télécharger le PDF"
-  },
-  {
     "id": "ca3286d19782a4aa7888",
     "group": "components/GuideNouveaux.tsx",
     "kind": "Texte affiché",
@@ -7830,10 +7818,10 @@
     "original": "Entretien RH Accompagné"
   },
   {
-    "id": "fc96c446903276538a1b",
+    "id": "39f3104b24168bea3902",
     "group": "components/LetterGenerator.tsx",
     "kind": "Champ description",
-    "original": "Demander un entretien auprès de votre hiérarchie ou des RH en précisant votre droit à l'accompagnement syndical."
+    "original": "Demander un entretien auprès des ressources humaines en précisant votre droit à l'accompagnement syndical."
   },
   {
     "id": "4ab06f1de970b9c44bf1",
@@ -7858,12 +7846,6 @@
     "group": "components/LetterGenerator.tsx",
     "kind": "Champ placeholder",
     "original": "Médecine interne, 3ème étage"
-  },
-  {
-    "id": "04ebe0d27fb68c4cd35b",
-    "group": "components/LetterGenerator.tsx",
-    "kind": "Champ label",
-    "original": "Destinataire"
   },
   {
     "id": "0f475f8350bb582ec213",
@@ -10566,42 +10548,6 @@
     "group": "components/MesDroitsResume.tsx",
     "kind": "Texte affiché",
     "original": "Tous les contacts"
-  },
-  {
-    "id": "9ce5f14116474e3e9308",
-    "group": "components/MesDroitsResume.tsx",
-    "kind": "Texte affiché",
-    "original": "Hôtel-Dieu"
-  },
-  {
-    "id": "649fcaba06e233b3ca9f",
-    "group": "components/MesDroitsResume.tsx",
-    "kind": "Texte affiché",
-    "original": "cgt.chbethune@gmail.com"
-  },
-  {
-    "id": "4cee8ab8d8770a305699",
-    "group": "components/MesDroitsResume.tsx",
-    "kind": "Texte affiché",
-    "original": "Purpan haut"
-  },
-  {
-    "id": "da19164ede1de7553e54",
-    "group": "components/MesDroitsResume.tsx",
-    "kind": "Texte affiché",
-    "original": "Purpan plaine (HE, PDV...)"
-  },
-  {
-    "id": "204cd2c04b9126a75e3c",
-    "group": "components/MesDroitsResume.tsx",
-    "kind": "Texte affiché",
-    "original": "Rangueil"
-  },
-  {
-    "id": "02931ddd418d51c2aa91",
-    "group": "components/MesDroitsResume.tsx",
-    "kind": "Texte affiché",
-    "original": "Pour les autres sites (Larrey, La Grave, IUCT...), consultez la rubrique Contacts."
   },
   {
     "id": "71fd9351bed4eaa129af",
