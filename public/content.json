@@ -25,6 +25,20 @@
   ],
   "news": [
     {
+      "id": 2,
+      "cat": "Local",
+      "date": "2027-01-01",
+      "title": "",
+      "body": "",
+      "attachments": [
+        {
+          "name": "Voeux 2027.gif",
+          "url": "docs/voeux-2027.gif",
+          "originalName": "Voeux 2027.gif"
+        }
+      ]
+    },
+    {
       "id": 1,
       "cat": "Local",
       "date": "2027-01-22",
